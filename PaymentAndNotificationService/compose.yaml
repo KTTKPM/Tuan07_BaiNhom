@@ -1,0 +1,24 @@
+services:
+  mariadb:
+    image: 'mariadb:latest'
+    environment:
+      - 'MARIADB_DATABASE=mydatabase'
+      - 'MARIADB_PASSWORD=secret'
+      - 'MARIADB_ROOT_PASSWORD=verysecret'
+      - 'MARIADB_USER=myuser'
+    ports:
+      - '3306'
+  redis:
+    image: 'redis:latest'
+    ports:
+      - '6379'
+  rabbitmq:
+      image: rabbitmq:3-management
+      container_name: movie-rabbitmq
+      ports:
+        - "5672:5672"   # Port chính để các service Spring Boot kết nối vào gửi/nhận message
+        - "15672:15672" # Port để bạn mở trình duyệt xem giao diện quản lý
+      environment:
+        RABBITMQ_DEFAULT_USER: admin
+        RABBITMQ_DEFAULT_PASS: admin123
+      restart: always
