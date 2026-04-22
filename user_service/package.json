@@ -1,0 +1,32 @@
+{
+  "name": "tuan06_bainhom",
+  "version": "1.0.0",
+  "description": "Bai Nhom",
+  "main": "src/app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon src/app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KTTKPM/Tuan06_BaiNhom.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/KTTKPM/Tuan06_BaiNhom/issues"
+  },
+  "homepage": "https://github.com/KTTKPM/Tuan06_BaiNhom#readme",
+  "dependencies": {
+    "amqplib": "^1.0.3",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.1",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mariadb": "^3.5.2",
+    "nodemon": "^3.1.14"
+  }
+}
