@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  # 1. Movie Service (Node.js)
+  movie-service:
+    build: .
+    container_name: movie-service-node
+    ports:
+      - "3000:3000" # Map port 3000 ra ngoài máy host
+    environment:
+      # Truyền biến môi trường vào cho Node.js đọc qua process.env
+      - PORT=3000
+      - MONGO_URI=mongodb://mongodb:27017/movie_db
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672
+    depends_on:
+      - mongodb
+      - rabbitmq
+    networks:
+      - movie-network
+    # Tùy chọn: Thêm volumes này nếu bạn muốn code cập nhật realtime (hot-reload với nodemon) mà không cần build lại image
+    # volumes:
+    #   - .:/usr/src/app
+    #   - /usr/src/app/node_modules
+
+  # 2. Database: MongoDB
+  mongodb:
+    image: mongo:latest
+    container_name: movie-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - movie-network
+
+  # 3. Message Broker: RabbitMQ (Kèm giao diện quản lý UI)
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: movie-rabbitmq
+    ports:
+      - "5672:5672"   # Port giao tiếp amqp cho code Node.js gọi vào (amqplib)
+      - "15672:15672" # Port cho giao diện quản lý trên trình duyệt
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    networks:
+      - movie-network
+
+volumes:
+  mongo_data:
+
+networks:
+  movie-network:
+    driver: bridge
