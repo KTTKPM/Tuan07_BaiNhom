@@ -1,4 +1,4 @@
-const Movie = require('../models/Movie');
+const Movie = require('../model/Movie');
 const { getChannel } = require('../config/rabbitmq');
 
 // API: Lấy danh sách tất cả các phim

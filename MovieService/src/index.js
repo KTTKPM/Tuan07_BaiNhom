@@ -2,12 +2,12 @@ require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const { connectRabbitMQ } = require('./config/rabbitmq');
-const movieRoutes = require('./routes/movieRoutes');
+const movieRoutes = require('./router/movieRoutes');
 
 const app = express();
 app.use(express.json());
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8082;
 const MONGO_URI = process.env.MONGO_URI;
 
 // 1. Kết nối MongoDB
