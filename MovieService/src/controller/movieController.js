@@ -54,7 +54,34 @@ const createMovie = async (req, res) => {
     }
 };
 
+const updateMovie = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { title, description, releaseDate, status } = req.body;
+
+        const movie = await Movie.findByIdAndUpdate(
+            id,
+            { title, description, releaseDate, status },
+            { new: true, runValidators: true }
+        );
+
+        if (!movie) {
+            res.status(404).json({ success: false, message: 'Movie not found' });
+            return;
+        }
+
+        res.status(200).json({
+            success: true,
+            message: 'Cập nhật phim thành công',
+            data: movie
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Lỗi khi cập nhật phim', error: error.message });
+    }
+};
+
 module.exports = {
     getAllMovies,
-    createMovie
+    createMovie,
+    updateMovie
 };

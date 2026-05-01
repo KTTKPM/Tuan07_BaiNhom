@@ -108,6 +108,7 @@ services:
       EXCHANGE_USER_EVENTS: user_events
       ROUTING_KEY_USER_REGISTERED: user.registered
       CORS_ALLOWED_ORIGINS: http://localhost:8085
+      ENABLE_STARTUP_SEED: "true"
     depends_on:
       mariadb-user:
         condition: service_healthy
@@ -126,6 +127,7 @@ services:
       PORT: 8082
       MONGO_URI: mongodb://mongodb-movie:27017/movie_db
       RABBITMQ_URL: amqp://admin:admin123@rabbitmq:5672
+      ENABLE_STARTUP_SEED: "true"
     depends_on:
       mongodb-movie:
         condition: service_healthy
@@ -148,6 +150,10 @@ services:
       DB_PASS: booking_pass
       DB_NAME: booking_service_db
       RABBITMQ_URL: amqp://admin:admin123@rabbitmq:5672
+      RABBITMQ_EXCHANGE: movie.events.exchange
+      RABBITMQ_ROUTING_BOOKING_CREATED: booking.created
+      RABBITMQ_ROUTING_PAYMENT_COMPLETED: payment.completed
+      RABBITMQ_ROUTING_BOOKING_FAILED: booking.failed
     depends_on:
       mariadb-booking:
         condition: service_healthy
@@ -193,14 +199,32 @@ services:
       dockerfile: Dockerfile
     container_name: frontend
     depends_on:
+      - api-gateway
+    environment:
+      NODE_ENV: development
+      VITE_API_BASE_URL: http://localhost:8085
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  api-gateway:
+    build:
+      context: ./ApiGatewayService
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    depends_on:
       - user-service
       - movie-service
       - booking-service
-      - payment-notification-service
     environment:
-      NODE_ENV: development
+      PORT: 8085
+      USER_SERVICE_URL: http://user-service:8081
+      MOVIE_SERVICE_URL: http://movie-service:8082
+      BOOKING_SERVICE_URL: http://booking-service:8083
+      CORS_ALLOWED_ORIGINS: http://localhost:3000
+      UPSTREAM_TIMEOUT_MS: 8000
     ports:
-      - "8085:3000"
+      - "8085:8085"
     restart: unless-stopped
 
 volumes:

@@ -2,11 +2,17 @@ const bcrypt = require("bcryptjs");
 const pool = require("./dbConfig");
 
 const DEFAULT_USERS = [
-  { username: "user", password: "user", role: "USER" },
-  { username: "admin", password: "admin", role: "ADMIN" },
+  { username: "demo_user", password: "123456", role: "USER" },
+  { username: "admin", password: "admin123", role: "ADMIN" },
 ];
 
 async function initializeUsers() {
+  const enabled = (process.env.ENABLE_STARTUP_SEED || "true").toLowerCase() === "true";
+  if (!enabled) {
+    console.log("[user-service] startup seed disabled.");
+    return;
+  }
+
   let conn;
 
   try {
@@ -46,7 +52,7 @@ async function initializeUsers() {
       );
     }
 
-    console.log("[user-service] seeded default users: user, admin.");
+    console.log("[user-service] seeded default users: demo_user, admin.");
   } finally {
     if (conn) {
       conn.release();

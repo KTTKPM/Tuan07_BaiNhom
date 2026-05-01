@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const { connectDB } = require('./config/db'); // Cập nhật import
 const { connectRabbitMQ } = require('./config/rabbitmq');
+const { startPaymentResultConsumer } = require('./event/payment.consumer');
 const bookingController = require('./controller/booking.controller');
 
 const app = express();
@@ -9,7 +10,7 @@ app.use(express.json());
 
 // Khởi tạo kết nối DB và RabbitMQ
 connectDB();
-connectRabbitMQ();
+connectRabbitMQ().then(() => startPaymentResultConsumer());
 
 // Định nghĩa Routes
 app.post('/bookings', bookingController.createBooking);

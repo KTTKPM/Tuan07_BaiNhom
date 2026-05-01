@@ -21,6 +21,14 @@ class BookingService {
     async getAllBookings() {
         return await bookingRepository.findAll();
     }
+
+    async markBookingCompleted(bookingId) {
+        return await bookingRepository.updateStatus(bookingId, 'COMPLETED');
+    }
+
+    async markBookingFailed(bookingId, reason) {
+        return await bookingRepository.updateStatus(bookingId, 'FAILED', reason);
+    }
 }
 
 module.exports = new BookingService();

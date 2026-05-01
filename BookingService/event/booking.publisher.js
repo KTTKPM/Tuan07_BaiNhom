@@ -1,4 +1,4 @@
-const { getChannel } = require('../config/rabbitmq');
+const { getChannel, rabbitConstants } = require('../config/rabbitmq');
 
 class BookingEventPublisher {
     publishBookingCreated(booking) {
@@ -8,12 +8,15 @@ class BookingEventPublisher {
             return;
         }
 
-        const routingKey = 'BOOKING_CREATED';
-        // Sequelize model cần gọi .toJSON() hoặc stringify trực tiếp để lấy plain object
-        const message = JSON.stringify(booking);
+        const message = JSON.stringify({
+            bookingId: booking.id,
+            userId: booking.userId,
+            amount: booking.totalPrice,
+            status: booking.status
+        });
 
-        channel.publish('booking_exchange', routingKey, Buffer.from(message));
-        console.log(`[x] Published Event: ${routingKey} - Booking ID: ${booking.id}`);
+        channel.publish(rabbitConstants.EXCHANGE, rabbitConstants.ROUTING_BOOKING_CREATED, Buffer.from(message));
+        console.log(`[x] Published Event: ${rabbitConstants.ROUTING_BOOKING_CREATED} - Booking ID: ${booking.id}`);
     }
 }
 

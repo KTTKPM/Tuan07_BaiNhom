@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const { connectRabbitMQ } = require('./config/rabbitmq');
+const { initializeMovies } = require('./config/seed');
 const movieRoutes = require('./router/movieRoutes');
 
 const app = express();
@@ -12,7 +13,10 @@ const MONGO_URI = process.env.MONGO_URI;
 
 // 1. Kết nối MongoDB
 mongoose.connect(MONGO_URI)
-    .then(() => console.log('✅ Đã kết nối MongoDB!'))
+    .then(async () => {
+        console.log('✅ Đã kết nối MongoDB!');
+        await initializeMovies();
+    })
     .catch((err) => console.error('❌ Lỗi MongoDB:', err));
 
 // 2. Kết nối RabbitMQ

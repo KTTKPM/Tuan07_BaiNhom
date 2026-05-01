@@ -1,8 +1,8 @@
-FROM node:20.19.0-bookworm-slim
+FROM node:22.12.0-bookworm-slim
 
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci && npm cache clean --force
+RUN npm install -g npm@11.6.2 && npm ci && npm cache clean --force
 
 COPY . .
 
