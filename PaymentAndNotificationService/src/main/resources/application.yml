@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: PaymentAndNotificationService
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin123
+    virtual-host: /
+    listener:
+      simple:
+        concurrency: 1
+        max-concurrency: 3
+        default-requeue-rejected: false
+
+logging:
+  level:
+    root: INFO
+    iuh.fit.PaymentAndNotificationService: INFO
